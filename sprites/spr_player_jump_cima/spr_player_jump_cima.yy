@@ -30,8 +30,8 @@
   "nineSlice":null,
   "origin":7,
   "parent":{
-    "name":"playersrpites",
-    "path":"folders/Objects/playersrpites.yy",
+    "name":"jump",
+    "path":"folders/Objects/playersrpites/jump.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

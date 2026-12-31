@@ -87,21 +87,33 @@ troca_sprite = function(_sprite = spr_parede)
     }
 }
 
+//metodo pra checar se animação acabou, vai retornar true se a animação acabou
+acabou_animacao = function()
+{
+    var _spd = sprite_get_speed(sprite_index) / FPS;
+    if (image_index + _spd >= image_number)
+    {
+        return true;
+    }
+}
+
 
 //metodos dos estados
 
 estado_parado = function()
 {
-
+    velh = 0;
     //trocando a sprite
     troca_sprite(spr_player_idle);
     //eu mudo para estado movendo
-    if(right xor left) estado = estado_movendo;
+    //if(right xor left) estado = estado_movendo;
+    if(right != left) estado = estado_movendo;
     //eu mudo para o estado pulo
     if(jump) estado = estado_pulo;
     //eu mudo pro estado de pulo se estou no ar    
     if(!chao) estado = estado_pulo;
 }
+
 
 estado_movendo = function()
 {
@@ -132,6 +144,68 @@ estado_pulo = function()
     //se estou tocando o chão, volto pra parado    
     if(chao) estado = estado_parado;
     
+}
+
+estado_powerup_inicio = function ()
+{
+    troca_sprite(spr_player_porwerup_inicio);
+    velh = 0;
+    //indo para o meio da animação
+    if(acabou_animacao())
+    {
+        estado = estado_powerup_meio;
+    }
+}
+
+estado_powerup_meio = function ()
+{
+    troca_sprite(spr_player_powerup_meio);
+    
+    //indo para o fim da animação
+    if(acabou_animacao())
+    {
+        estado = estado_powerup_final;
+    }
+}
+
+estado_powerup_final = function ()
+{
+    troca_sprite(spr_player_porwerup_final);   
+    
+    //voltando pro estado parado
+    if(acabou_animacao())
+    {
+        estado = estado_parado;
+    }
+}
+
+estado_entrando_tinta = function ()
+{
+    troca_sprite(spr_player_tinta_entrar);
+    if(acabou_animacao())
+    {
+        estado = estado_na_tinta;
+    }
+}
+
+estado_na_tinta = function ()
+{
+    troca_sprite(spr_tinta);
+    aplica_velocidade();
+    if(keyboard_check_pressed(vk_shift))
+    {
+        estado = estado_saindo_tinta;
+    }
+}
+
+
+estado_saindo_tinta = function ()
+{
+    troca_sprite(spr_player_tinta_sair);
+    if(acabou_animacao())
+    {
+        estado = estado_parado;
+    }
 }
 
 #endregion

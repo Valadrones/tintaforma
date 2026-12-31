@@ -39,8 +39,8 @@
   "nineSlice":null,
   "origin":7,
   "parent":{
-    "name":"playersrpites",
-    "path":"folders/Objects/playersrpites.yy",
+    "name":"idle",
+    "path":"folders/Objects/playersrpites/idle.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

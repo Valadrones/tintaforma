@@ -32,8 +32,8 @@
   "nineSlice":null,
   "origin":7,
   "parent":{
-    "name":"playersrpites",
-    "path":"folders/Objects/playersrpites.yy",
+    "name":"move",
+    "path":"folders/Objects/playersrpites/move.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
