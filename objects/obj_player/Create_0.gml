@@ -1,3 +1,8 @@
+//iniciando coisas?
+inicia_efeito_squash();
+
+
+
 #region Variáveis
 //variáveis de movimento
 velh        = 0;
@@ -13,6 +18,10 @@ chao = false;
 right = false;
 left  = false;
 jump  = false;
+paint = false;
+
+//direção que estou olhando
+dir = 1;
 
 //variaveis dos estados
 estado = noone;
@@ -28,7 +37,7 @@ pega_input = function()
     right = keyboard_check(vk_right);
     left = keyboard_check(vk_left);
     jump = keyboard_check_pressed(vk_space);
-    
+    paint = keyboard_check_pressed(vk_shift);
 
 
     
@@ -56,7 +65,7 @@ aplica_velocidade = function()
         y = round(y);
         
         //fazendo o player pular com ESPAÇO
-        if(sprite_index = spr_tinta) return;
+        if(sprite_index = spr_player_tinta_loop) return;
 
         if(jump)
         {
@@ -75,7 +84,7 @@ ajusta_escala = function ()
     //forma diferente de fazer
     if (velh != 0)
     {
-        image_xscale = sign(velh);
+        dir = sign(velh);
     }    
 
 }
@@ -137,9 +146,16 @@ estado_parado = function()
     {
         estado = estado_pulo;
         instance_create_depth(x,y,depth -1,obj_pulo_particula);
+        efeito_squash(.5,1.5);
     }
     //eu mudo pro estado de pulo se estou no ar    
     if(!chao) estado = estado_pulo;
+    
+    //eu entro na tinta    
+    if(paint)
+    {
+        estado = estado_tinta_entrar;
+    }
 }
 
 
@@ -156,8 +172,13 @@ estado_movendo = function()
     {
         estado = estado_pulo;
         instance_create_depth(x,y,depth -1,obj_pulo_particula);
+        efeito_squash(.5,1.5);
     }
     
+    if(paint)
+    {
+        estado = estado_tinta_entrar;
+    }
 }
 
 estado_pulo = function()
@@ -178,6 +199,7 @@ estado_pulo = function()
     {
         estado = estado_parado;
         instance_create_depth(x,y,depth -1,obj_pouso_particula);
+        efeito_squash(1.5,.5);
     }    
 
     
@@ -219,26 +241,45 @@ estado_powerup_final = function ()
 
 estado_tinta_entrar = function ()
 {
+    velh = 0;
     troca_sprite(spr_player_tinta_entrar);
+    
+    //se minha particula não existe, eu crio ela
+    if (!instance_exists(obj_tinta_entrar_particula))
+    {
+        instance_create_depth(x,y,depth -1, obj_tinta_entrar_particula);
+    }
+
     if(acabou_animacao())
     {
-        estado = estado_na_tinta;
+        estado = estado_tinta_loop;
     }
 }
 
-estado_na_tinta = function ()
+estado_tinta_loop = function ()
 {
-    troca_sprite(spr_tinta);
+
+    
+    troca_sprite(spr_player_tinta_loop);
     aplica_velocidade();
-    if(keyboard_check_pressed(vk_shift))
+    
+    var _parar = !place_meeting(x + ((velh/max_velh) * 21), y+1, obj_parede);
+    if (_parar)
+    {
+        velh=0;
+    }
+        
+    if(paint)
     {
         estado = estado_tinta_sair;
+        instance_create_depth(x,y,depth-1,obj_tinta_sair_particula);
     }
 }
 
 
 estado_tinta_sair = function ()
 {
+    velh=0;
     troca_sprite(spr_player_tinta_sair);
     if(acabou_animacao())
     {
