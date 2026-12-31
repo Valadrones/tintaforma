@@ -27,7 +27,7 @@ pega_input = function()
     //left = keyboard_set_map(ord("A"),vk_left);
     right = keyboard_check(vk_right);
     left = keyboard_check(vk_left);
-    jump = keyboard_check(vk_space);
+    jump = keyboard_check_pressed(vk_space);
     
 
 
@@ -38,6 +38,9 @@ pega_input = function()
 //metodo de movimentação
 aplica_velocidade = function()
 {
+    //checando se estou no chao
+    checa_chao();
+    
     //aplicando os inputs na velh
     velh = (right - left) * max_velh;
 
@@ -53,11 +56,28 @@ aplica_velocidade = function()
         y = round(y);
         
         //fazendo o player pular com ESPAÇO
+        if(sprite_index = spr_tinta) return;
+
         if(jump)
         {
            velv = -max_velv;
         }
     }
+}
+
+ajusta_escala = function ()
+{
+    //se apertei para esquerda olho para esquerda
+    //if (velh < 0) image_xscale =-1;
+    ////se apertei para direita olho para direita    
+    //if (velh > 0) image_xscale =1;    
+    
+    //forma diferente de fazer
+    if (velh != 0)
+    {
+        image_xscale = sign(velh);
+    }    
+
 }
 
 movimento = function()
@@ -102,14 +122,22 @@ acabou_animacao = function()
 
 estado_parado = function()
 {
+    velv = 0;
     velh = 0;
+    aplica_velocidade();
+    
+
     //trocando a sprite
     troca_sprite(spr_player_idle);
     //eu mudo para estado movendo
     //if(right xor left) estado = estado_movendo;
     if(right != left) estado = estado_movendo;
     //eu mudo para o estado pulo
-    if(jump) estado = estado_pulo;
+    if(jump) 
+    {
+        estado = estado_pulo;
+        instance_create_depth(x,y,depth -1,obj_pulo_particula);
+    }
     //eu mudo pro estado de pulo se estou no ar    
     if(!chao) estado = estado_pulo;
 }
@@ -124,7 +152,11 @@ estado_movendo = function()
     //voltando para estado de parado
     if(velh == 0) estado = estado_parado;
     //eu mudo para o estado pulo
-    if(jump) estado = estado_pulo;
+    if(jump) 
+    {
+        estado = estado_pulo;
+        instance_create_depth(x,y,depth -1,obj_pulo_particula);
+    }
     
 }
 
@@ -135,14 +167,20 @@ estado_pulo = function()
     //trocando a sprite
     if(velv<0) 
     {
-        troca_sprite(spr_player_jump_cima);
+        troca_sprite(spr_player_jump_cima); 
     }
     else 
     {
         troca_sprite(spr_player_jump_baixo);
     }
     //se estou tocando o chão, volto pra parado    
-    if(chao) estado = estado_parado;
+    if(chao) 
+    {
+        estado = estado_parado;
+        instance_create_depth(x,y,depth -1,obj_pouso_particula);
+    }    
+
+    
     
 }
 
@@ -179,7 +217,7 @@ estado_powerup_final = function ()
     }
 }
 
-estado_entrando_tinta = function ()
+estado_tinta_entrar = function ()
 {
     troca_sprite(spr_player_tinta_entrar);
     if(acabou_animacao())
@@ -194,12 +232,12 @@ estado_na_tinta = function ()
     aplica_velocidade();
     if(keyboard_check_pressed(vk_shift))
     {
-        estado = estado_saindo_tinta;
+        estado = estado_tinta_sair;
     }
 }
 
 
-estado_saindo_tinta = function ()
+estado_tinta_sair = function ()
 {
     troca_sprite(spr_player_tinta_sair);
     if(acabou_animacao())
