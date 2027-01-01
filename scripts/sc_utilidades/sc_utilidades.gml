@@ -7,3 +7,4 @@
 
 
 global.debug = 0;
+global.colide = true;

@@ -17,6 +17,7 @@ chao = false;
 //inputs de movimento
 right = false;
 left  = false;
+down = false;
 jump  = false;
 paint = false;
 
@@ -45,7 +46,7 @@ pega_input = function()
     left = keyboard_check(vk_left);
     jump = keyboard_check_pressed(vk_space);
     paint = keyboard_check_pressed(vk_shift);
-
+    down = keyboard_check(vk_down);
 
     
 }
@@ -136,6 +137,12 @@ acabou_animacao = function()
     }
 }
 
+//pegando poewrup
+pega_powerup = function()
+{
+    estado = estado_powerup_inicio;
+}
+
 
 //metodos dos estados
 
@@ -165,6 +172,23 @@ estado_parado = function()
     if(paint)
     {
         estado = estado_tinta_entrar;
+    }
+    
+    //solução pra descer da plataforma apertando pra baixo 
+    if(down)
+    {
+        global.colide = false;    
+
+        var _ind = array_get_index(colisoes,obj_parede_one_way);
+        if(array_contains(colisoes,obj_parede_one_way))
+        { 
+            array_delete(colisoes,_ind,1);
+        }
+
+    }
+    else 
+    {
+    	global.colide = true;
     }
 }
 
@@ -202,10 +226,32 @@ estado_pulo = function()
     if(velv<0) 
     {
         troca_sprite(spr_player_jump_cima); 
+        //se o obj_parede_one_way existe no array, eu removo ele
+        if(array_contains(colisoes,obj_parede_one_way))
+        {
+            //achando a posição do parede one way
+            var _ind = array_get_index(colisoes,obj_parede_one_way);
+            //removendo das colisoes
+            array_delete(colisoes,_ind,1);
+        }
     }
     else 
     {
         troca_sprite(spr_player_jump_baixo);
+        //se não estou tocando na parede one way
+        if(!place_meeting(x,y,obj_parede_one_way))
+        {
+            if(!array_contains(colisoes,obj_parede_one_way))
+            {
+                if(global.colide)
+                {
+                    array_push(colisoes,obj_parede_one_way);
+                }              
+            }
+
+            //colisoes[2] = obj_parede_one_way;    
+        }
+
     }
     //se estou tocando o chão, volto pra parado    
     if(chao) 
