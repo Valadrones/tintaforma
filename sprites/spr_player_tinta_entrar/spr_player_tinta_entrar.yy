@@ -43,7 +43,7 @@
   "origin":9,
   "parent":{
     "name":"tinta",
-    "path":"folders/Objects/playersrpites/tinta.yy",
+    "path":"folders/Sprites/playersrpites/tinta.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

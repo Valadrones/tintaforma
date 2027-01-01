@@ -27,7 +27,7 @@
   "origin":7,
   "parent":{
     "name":"jump",
-    "path":"folders/Objects/playersrpites/jump.yy",
+    "path":"folders/Sprites/playersrpites/jump.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

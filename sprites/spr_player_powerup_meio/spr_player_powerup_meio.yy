@@ -36,7 +36,7 @@
   "origin":7,
   "parent":{
     "name":"powerup",
-    "path":"folders/Objects/playersrpites/powerup.yy",
+    "path":"folders/Sprites/playersrpites/powerup.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

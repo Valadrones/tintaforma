@@ -40,7 +40,7 @@
   "origin":7,
   "parent":{
     "name":"idle",
-    "path":"folders/Objects/playersrpites/idle.yy",
+    "path":"folders/Sprites/playersrpites/idle.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

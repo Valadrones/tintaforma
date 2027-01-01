@@ -33,7 +33,7 @@
   "origin":7,
   "parent":{
     "name":"move",
-    "path":"folders/Objects/playersrpites/move.yy",
+    "path":"folders/Sprites/playersrpites/move.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",
