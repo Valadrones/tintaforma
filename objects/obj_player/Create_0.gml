@@ -79,6 +79,9 @@ aplica_velocidade = function()
            velv = -max_velv;
         }
     }
+    
+    //limitando a velocidade vertical do player
+    velv = clamp(velv,-max_velv,max_velv);
 }
 
 ajusta_escala = function ()
@@ -182,6 +185,9 @@ estado_movendo = function()
         efeito_squash(.5,1.5);
     }
     
+    //eu mudo pro estado de pulo se estou no ar    
+    if(!chao) estado = estado_pulo; 
+       
     if(paint)
     {
         estado = estado_tinta_entrar;
@@ -270,7 +276,7 @@ estado_tinta_loop = function ()
     troca_sprite(spr_player_tinta_loop);
     aplica_velocidade();
     
-    var _parar = !place_meeting(x + ((velh/max_velh) * 21), y+1, obj_parede);
+    var _parar = !place_meeting(x + ((velh/max_velh) * 21), y+1, colisoes);
     if (_parar)
     {
         velh=0;
