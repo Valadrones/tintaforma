@@ -20,6 +20,13 @@ left  = false;
 jump  = false;
 paint = false;
 
+//variavel com minha lista de colisões
+
+//pegando minha layer
+var _layer = layer_tilemap_get_id("tl_level");
+
+colisoes = [obj_parede,_layer];
+
 //direção que estou olhando
 dir = 1;
 
@@ -92,15 +99,15 @@ ajusta_escala = function ()
 movimento = function()
 {
     //usando o move and collide horizontal
-    move_and_collide(velh,0,obj_parede,4);
+    move_and_collide(velh,0,colisoes,4);
     //usando o move and collide vertical
-    move_and_collide(0, velv,obj_parede,48);
+    move_and_collide(0, velv,colisoes,48);
 }
 
 //metodo pra saber se estou no chão
 checa_chao = function()
 {
-    chao = place_meeting(x,y + 1,obj_parede);
+    chao = place_meeting(x,y + 1,colisoes);
 }
 
 //metodo troca sprite
