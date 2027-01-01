@@ -13,6 +13,9 @@ grav        = 0.3;
 
 //variaveis do level?
 chao = false;
+chaotinta = false;
+
+tile_set_tinta = layer_tilemap_get_id("tl_tinta");
 
 //inputs de movimento
 right = false;
@@ -21,12 +24,19 @@ down = false;
 jump  = false;
 paint = false;
 
-//variavel com minha lista de colisões
+//variaveis de powerup
+power_tinta = false;
+power_pulo_duplo = false;
+power_kamehameha = false;
 
 //pegando minha layer
 var _layer = layer_tilemap_get_id("tl_level");
-
+//variavel com minha lista de colisões
 colisoes = [obj_parede,_layer];
+
+
+
+
 
 //direção que estou olhando
 dir = 1;
@@ -112,6 +122,7 @@ movimento = function()
 checa_chao = function()
 {
     chao = place_meeting(x,y + 1,colisoes);
+    chaotinta = place_meeting(x,y+1,tile_set_tinta);
 }
 
 //metodo troca sprite
@@ -141,6 +152,8 @@ acabou_animacao = function()
 pega_powerup = function()
 {
     estado = estado_powerup_inicio;
+    
+    //avisando que eu posso usar o powerup
 }
 
 
@@ -169,7 +182,7 @@ estado_parado = function()
     if(!chao) estado = estado_pulo;
     
     //eu entro na tinta    
-    if(paint)
+    if(paint && power_tinta && chaotinta)
     {
         estado = estado_tinta_entrar;
     }
@@ -212,7 +225,7 @@ estado_movendo = function()
     //eu mudo pro estado de pulo se estou no ar    
     if(!chao) estado = estado_pulo; 
        
-    if(paint)
+    if(paint && power_tinta && chaotinta)
     {
         estado = estado_tinta_entrar;
     }
@@ -269,6 +282,8 @@ estado_powerup_inicio = function ()
 {
     troca_sprite(spr_player_porwerup_inicio);
     velh = 0;
+
+
     //indo para o meio da animação
     if(acabou_animacao())
     {
@@ -280,8 +295,12 @@ estado_powerup_meio = function ()
 {
     troca_sprite(spr_player_powerup_meio);
     
-    //indo para o fim da animação
-    if(acabou_animacao())
+    //if(image_index == image_number)
+    //{
+        //image_speed = 0;
+    //}
+    //só vou sair do powerupmeio se nao existe mais particula de powerup
+    if(!instance_exists(obj_particula_powerup))
     {
         estado = estado_powerup_final;
     }
@@ -303,6 +322,9 @@ estado_tinta_entrar = function ()
     velh = 0;
     troca_sprite(spr_player_tinta_entrar);
     
+    //trocando a mascara de colisao
+    mask_index = spr_player_tinta_loop;
+    
     //se minha particula não existe, eu crio ela
     if (!instance_exists(obj_tinta_entrar_particula))
     {
@@ -317,18 +339,19 @@ estado_tinta_entrar = function ()
 
 estado_tinta_loop = function ()
 {
-
-    
     troca_sprite(spr_player_tinta_loop);
     aplica_velocidade();
     
-    var _parar = !place_meeting(x + ((velh/max_velh) * 21), y+1, colisoes);
+    
+    var _parar = !place_meeting(x + ((velh/max_velh) * 21), y+1, tile_set_tinta);
     if (_parar)
     {
         velh=0;
     }
+    
+    var _naosai = !place_meeting(x,y-25,colisoes);
         
-    if(paint)
+    if(paint && _naosai)
     {
         estado = estado_tinta_sair;
         instance_create_depth(x,y,depth-1,obj_tinta_sair_particula);
@@ -339,6 +362,9 @@ estado_tinta_loop = function ()
 estado_tinta_sair = function ()
 {
     velh=0;
+    
+    mask_index = spr_player_idle;
+    
     troca_sprite(spr_player_tinta_sair);
     if(acabou_animacao())
     {
@@ -367,7 +393,6 @@ roda_debug = function()
     dbg_watch(ref_create(id, "estado"), "Estado Atual");
     dbg_watch(ref_create(id, "velv"), "Velocidade Vertical");
     dbg_watch(ref_create(id, "velh"), "Velocidade Horizontal");
-    
     dbg_slider(ref_create(id, "max_velv"),0,20,"Força de Pulo",.1)
     dbg_slider(ref_create(id, "grav"), 0, 1, "Gravidade",.1)        
 

@@ -10,9 +10,9 @@ retorna_efeito_squash();
 //rodando o meu estado
 estado();
 
-if (keyboard_check_pressed(ord("R")) && chao)
+if (keyboard_check_pressed(ord("R")))
 {
-    estado = estado_powerup_inicio;
+    room_restart();
 }
 
 

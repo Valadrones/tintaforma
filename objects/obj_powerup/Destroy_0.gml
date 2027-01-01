@@ -1,1 +1,0 @@
-obj_player.pega_powerup();
