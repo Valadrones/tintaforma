@@ -247,13 +247,19 @@ estado_parado = function()
     if(down==0) 
     {
     	global.colide = true;
-                    if(!array_contains(colisoes,obj_parede_one_way))
+        if(!place_meeting(x,y,obj_parede_one_way))
+        {
+            
+            if(!array_contains(colisoes,obj_parede_one_way))
             {
                 if(global.colide)
                 {
                     array_push(colisoes,obj_parede_one_way);
                 }              
             }
+
+            //colisoes[2] = obj_parede_one_way;    
+        }
     }
 }
 
