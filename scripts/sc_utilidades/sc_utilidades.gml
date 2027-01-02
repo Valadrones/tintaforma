@@ -8,3 +8,4 @@
 
 global.debug = 0;
 global.colide = true;
+global.chaves = 0;

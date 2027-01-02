@@ -1,6 +1,6 @@
 //iniciando coisas?
 inicia_efeito_squash();
-
+inicia_efeito_brilho();
 
 
 #region Variáveis
@@ -11,9 +11,14 @@ velv        = 0;
 max_velv    = 5;
 grav        = 0.3;
 
+//variaveis do player
+cor_brilho = c_white;
+alpha_brilho = 0;
+
 //variaveis do level?
 chao = false;
 chaotinta = false;
+chaves = 0;
 
 tile_set_tinta = layer_tilemap_get_id("tl_tinta");
 
@@ -156,6 +161,41 @@ pega_powerup = function()
     //avisando que eu posso usar o powerup
 }
 
+//pegando chaves
+pega_chave = function ()
+{
+    chaves++;
+}
+
+
+abre_porta = function()
+{
+    //checando se tem colisão com uma porta
+    var _porta = instance_place(x +velh,y, obj_porta);
+    
+    //se houve colisão com porta
+    if (_porta)
+    {
+        
+        //checando se tem chaves
+        if (chaves >0 && _porta.estado == _porta.estado_fechada)
+        {
+            //vou destruir a porta
+            _porta.estado = _porta.estado_abrindo;
+            //perco minha chave
+            chaves--;
+        }
+        //if (chaves >0 && _porta.estado == "fechada")
+        //{
+            ////vou destruir a porta
+            //_porta.estado = "abrindo";
+            ////perco minha chave
+            //chaves--;
+        //}        
+        
+    }
+    
+}
 
 //metodos dos estados
 
@@ -164,7 +204,7 @@ estado_parado = function()
     velv = 0;
     velh = 0;
     aplica_velocidade();
-    
+    abre_porta();
 
     //trocando a sprite
     troca_sprite(spr_player_idle);
@@ -209,7 +249,7 @@ estado_parado = function()
 estado_movendo = function()
 {
     aplica_velocidade();
-    
+    abre_porta();
     //trocando a sprite
     troca_sprite(spr_player_move);
     //voltando para estado de parado

@@ -1,0 +1,12 @@
+{
+  "$GMShader":"",
+  "%Name":"sh_muda_cor",
+  "name":"sh_muda_cor",
+  "parent":{
+    "name":"EfeitoBrilho",
+    "path":"folders/Efeitos/EfeitoBrilho.yy",
+  },
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}
