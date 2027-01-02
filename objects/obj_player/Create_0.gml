@@ -15,6 +15,9 @@ grav        = 0.3;
 cor_brilho = c_white;
 alpha_brilho = 0;
 
+//variavel de estado
+estado = noone;
+
 //variaveis do level?
 chao = false;
 chaotinta = false;
@@ -231,17 +234,26 @@ estado_parado = function()
     if(down)
     {
         global.colide = false;    
-
+        
+        //checando se tem colisao
         var _ind = array_get_index(colisoes,obj_parede_one_way);
         if(array_contains(colisoes,obj_parede_one_way))
         { 
             array_delete(colisoes,_ind,1);
+            
         }
 
     }
-    else 
+    if(down==0) 
     {
     	global.colide = true;
+                    if(!array_contains(colisoes,obj_parede_one_way))
+            {
+                if(global.colide)
+                {
+                    array_push(colisoes,obj_parede_one_way);
+                }              
+            }
     }
 }
 
@@ -292,8 +304,10 @@ estado_pulo = function()
     {
         troca_sprite(spr_player_jump_baixo);
         //se não estou tocando na parede one way
+    
         if(!place_meeting(x,y,obj_parede_one_way))
         {
+            
             if(!array_contains(colisoes,obj_parede_one_way))
             {
                 if(global.colide)
@@ -304,7 +318,7 @@ estado_pulo = function()
 
             //colisoes[2] = obj_parede_one_way;    
         }
-
+    if(!place_meeting(x,y,obj_parede_one_way) && !down) global.colide = true;
     }
     //se estou tocando o chão, volto pra parado    
     if(chao) 
@@ -322,7 +336,7 @@ estado_powerup_inicio = function ()
 {
     troca_sprite(spr_player_porwerup_inicio);
     velh = 0;
-
+    velv = 0;
 
     //indo para o meio da animação
     if(acabou_animacao())
@@ -430,7 +444,7 @@ roda_debug = function()
     view_player = dbg_view("View Player", 1, 40, 80, 300, 400)
     //vendo informações de debug
     dbg_watch(ref_create(id, "y"), "Y");
-    dbg_watch(ref_create(id, "estado"), "Estado Atual");
+    dbg_watch(ref_create(id, "down"), "Estado Atual");
     dbg_watch(ref_create(id, "velv"), "Velocidade Vertical");
     dbg_watch(ref_create(id, "velh"), "Velocidade Horizontal");
     dbg_slider(ref_create(id, "max_velv"),0,20,"Força de Pulo",.1)
