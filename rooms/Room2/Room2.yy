@@ -11,6 +11,7 @@
     {"name":"inst_1B166ACF1","path":"rooms/Room2/Room2.yy",},
     {"name":"inst_1280485C1","path":"rooms/Room2/Room2.yy",},
     {"name":"inst_1E595FAF1","path":"rooms/Room2/Room2.yy",},
+    {"name":"inst_4F4EC14D","path":"rooms/Room2/Room2.yy",},
   ],
   "isDnd":false,
   "layers":[
@@ -31,20 +32,19 @@
         ],"TileDataFormat":1,},"tilesetId":{"name":"tl_level","path":"tilesets/tl_level/tl_level.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRTileLayer":"","%Name":"tl_level","depth":600,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"tl_level","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":13,"SerialiseWidth":38,"TileCompressedData":[
           1,39,-31,98,1,40,-5,66,1,67,-31,0,1,65,-5,66,1,67,-31,0,1,65,-5,66,1,67,-31,0,1,65,-5,66,1,67,-31,0,
-          1,65,-5,66,1,67,-31,0,1,65,-5,66,1,67,-31,0,1,65,-5,66,1,67,-31,0,2,65,39,-4,98,1,67,-7,0,1,33,-3,34,
-          1,35,-19,0,2,97,99,-4,0,1,71,-4,34,4,35,0,0,65,-3,66,2,71,35,-9,0,1,37,-12,0,2,-2147483648,0,-5,66,4,
-          67,0,0,65,-4,66,2,71,35,-5,0,7,33,34,34,43,34,34,35,-11,0,-5,66,4,71,34,34,72,-5,66,1,71,-5,34,1,72,
-          -5,66,1,71,-11,34,-38,66,
+          1,65,-5,66,1,67,-31,0,1,65,-5,66,1,67,-31,0,1,65,-5,66,1,99,-31,0,2,65,39,-4,98,-32,0,2,97,99,-27,0,
+          1,37,-12,0,1,-2147483648,-21,0,7,33,34,34,43,34,34,35,-11,0,-20,34,1,72,-5,66,1,71,-11,34,-38,66,
         ],"TileDataFormat":1,},"tilesetId":{"name":"tl_level","path":"tilesets/tl_level/tl_level.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRInstanceLayer":"","%Name":"portas","depth":700,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"instances":[
         {"$GMRInstance":"v4","%Name":"inst_1B166ACF1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1B166ACF1","objectId":{"name":"obj_porta","path":"objects/obj_porta/obj_porta.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":1.0,"x":527.0,"y":176.0,},
         {"$GMRInstance":"v4","%Name":"inst_1E595FAF1","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_1E595FAF1","objectId":{"name":"obj_colisao","path":"objects/obj_colisao/obj_colisao.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":2.0,"scaleY":2.0,"x":603.0,"y":121.0,},
+        {"$GMRInstance":"v4","%Name":"inst_4F4EC14D","colour":4294967295,"frozen":false,"hasCreationCode":false,"ignore":false,"imageIndex":0,"imageSpeed":1.0,"inheritCode":false,"inheritedItemId":null,"inheritItemSettings":false,"isDnd":false,"name":"inst_4F4EC14D","objectId":{"name":"obj_colisao_1","path":"objects/obj_colisao_1/obj_colisao_1.yy",},"properties":[],"resourceType":"GMRInstance","resourceVersion":"2.0","rotation":0.0,"scaleX":1.0,"scaleY":2.0,"x":-27.0,"y":122.0,},
       ],"layers":[],"name":"portas","properties":[],"resourceType":"GMRInstanceLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRAssetLayer":"","%Name":"decoracoes_fundo","assets":[],"depth":800,"effectEnabled":true,"effectType":null,"gridX":16,"gridY":16,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"decoracoes_fundo","properties":[],"resourceType":"GMRAssetLayer","resourceVersion":"2.0","userdefinedDepth":false,"visible":true,},
     {"$GMRTileLayer":"","%Name":"tl_fundo","depth":900,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"tl_fundo","properties":[],"resourceType":"GMRTileLayer","resourceVersion":"2.0","tiles":{"SerialiseHeight":13,"SerialiseWidth":38,"TileCompressedData":[
           -39,0,1,405,-29,343,1,407,-7,0,1,339,-29,275,1,371,-7,0,1,339,-29,275,1,371,-7,0,1,339,-29,275,1,371,
-          -7,0,1,339,-29,275,4,371,0,0,441,-4,0,1,339,-29,275,1,371,-7,0,1,339,-29,275,3,371,0,441,-5,0,1,339,
-          -29,275,4,371,0,0,405,-3,343,2,0,339,-29,275,4,277,343,343,276,-3,275,2,0,435,-36,375,-76,0,
+          -7,0,1,339,-29,275,4,371,0,0,441,-4,0,1,339,-29,275,1,371,-7,0,1,339,-29,275,3,371,0,441,-4,0,2,343,
+          276,-29,275,4,371,0,0,405,-3,343,-31,275,4,277,343,343,276,-3,275,-38,375,-76,0,
         ],"TileDataFormat":1,},"tilesetId":{"name":"tl_level","path":"tilesets/tl_level/tl_level.yy",},"userdefinedDepth":false,"visible":true,"x":0,"y":0,},
     {"$GMRBackgroundLayer":"","%Name":"Background","animationFPS":30.0,"animationSpeedType":0,"colour":4294967295,"depth":1000,"effectEnabled":true,"effectType":null,"gridX":32,"gridY":32,"hierarchyFrozen":false,"hspeed":0.1,"htiled":true,"inheritLayerDepth":false,"inheritLayerSettings":false,"inheritSubLayers":true,"inheritVisibility":true,"layers":[],"name":"Background","properties":[],"resourceType":"GMRBackgroundLayer","resourceVersion":"2.0","spriteId":{"name":"spr_bg","path":"sprites/spr_bg/spr_bg.yy",},"stretch":false,"userdefinedAnimFPS":false,"userdefinedDepth":false,"visible":true,"vspeed":0.1,"vtiled":true,"x":0,"y":0,},
   ],
