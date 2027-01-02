@@ -236,31 +236,32 @@ estado_parado = function()
         global.colide = false;    
         
         //checando se tem colisao
-        var _ind = array_get_index(colisoes,obj_parede_one_way);
+
         if(array_contains(colisoes,obj_parede_one_way))
         { 
+            var _ind = array_get_index(colisoes,obj_parede_one_way);            
             array_delete(colisoes,_ind,1);
             
         }
 
     }
-    if(down==0) 
-    {
-    	global.colide = true;
-        if(!place_meeting(x,y,obj_parede_one_way))
-        {
-            
-            if(!array_contains(colisoes,obj_parede_one_way))
-            {
-                if(global.colide)
-                {
-                    array_push(colisoes,obj_parede_one_way);
-                }              
-            }
-
-            //colisoes[2] = obj_parede_one_way;    
-        }
-    }
+    //if(down==0) 
+    //{
+    	//global.colide = true;
+        //if(!place_meeting(x,y,obj_parede_one_way))
+        //{
+            //
+            //if(!array_contains(colisoes,obj_parede_one_way))
+            //{
+                //if(global.colide)
+                //{
+                    //array_push(colisoes,obj_parede_one_way);
+                //}              
+            //}
+//
+            ////colisoes[2] = obj_parede_one_way;    
+        //}
+    //}
 }
 
 
@@ -270,8 +271,19 @@ estado_movendo = function()
     abre_porta();
     //trocando a sprite
     troca_sprite(spr_player_move);
+    var _em_cima_one_way = place_meeting(x,y+1,obj_parede_one_way);
     //voltando para estado de parado
     if(velh == 0) estado = estado_parado;
+    if(velh != 0 && !_em_cima_one_way)
+    {
+        if(array_contains(colisoes,obj_parede_one_way))
+        { 
+            var _ind = array_get_index(colisoes,obj_parede_one_way);
+            array_delete(colisoes,_ind,1);
+            
+        }
+    }
+        
     //eu mudo para o estado pulo
     if(jump) 
     {
